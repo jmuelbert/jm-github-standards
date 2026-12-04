@@ -42,7 +42,7 @@
 	"author": "Jürgen Mülbert",
 	"license": "EUPL-1.2",
 	"devDependencies": {
-		"@biomejs/biome": "^2.6.5",
+		"@biomejs/biome": "^2.6.8",
 		"@commitlint/config-conventional": "^21.2.4",
 		"@cspell/dict-de-de": "^4.1.3",
 		"@cspell/dict-es-es": "^3.0.9",
@@ -55,7 +55,7 @@
 		"git-cliff": "^2.14.2",
 		"globals": "^17.14.0",
 		"lefthook": "^2.2.2",
-		"rumdl": "^0.3.2",
+		"rumdl": "^0.3.5",
 		"tombi": "^1.10.0",
 		"typescript": "~6.0.3"
 	},
