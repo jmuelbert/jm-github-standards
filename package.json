@@ -42,7 +42,7 @@
 	"author": "Jürgen Mülbert",
 	"license": "EUPL-1.2",
 	"devDependencies": {
-		"@biomejs/biome": "^2.6.5",
+		"@biomejs/biome": "^2.6.8",
 		"@commitlint/config-conventional": "^21.2.4",
 		"@cspell/dict-de-de": "^4.1.3",
 		"@cspell/dict-es-es": "^3.0.9",
