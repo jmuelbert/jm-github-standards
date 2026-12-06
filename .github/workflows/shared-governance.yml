@@ -89,9 +89,12 @@ jobs:
         working-directory: .jm-github-standards
 
       - name: 📏 Validate commits
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
+          git fetch --no-tags origin "$BASE_SHA"
           pnpm --prefix .jm-github-standards commitlint \
-            --from "remotes/origin/${GITHUB_BASE_REF}" \
+            --from "$BASE_SHA" \
             --to HEAD \
             --verbose
 
