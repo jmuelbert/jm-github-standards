@@ -21,7 +21,7 @@ pre-commit:
     # This is much faster than linting the whole project every time.
     lint-biome:
       glob: "*.{js,jsx,ts,tsx,json,jsonc,yaml,yml,md,mdx}"
-      run: pnpm exec biome ci .
+      run: pnpm dlx @biomejs/biome check --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
 
     # 5. Configs (Since you use TOML for standards)
     lint-toml:
@@ -51,3 +51,8 @@ commit-msg:
     changelog:
       run: pnpm exec git-cliff --config .github/config/cliff.toml --output CHANGELOG.md
       stage_fixed: true
+
+pre-push:
+  commands:
+    check:
+      run: pnpm dlx @biomejs/biome check --no-errors-on-unmatched --files-ignore-unknown=true {push_files}

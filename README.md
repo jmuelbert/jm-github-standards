@@ -12,13 +12,13 @@
 
 &nbsp; &nbsp; │ &nbsp; &nbsp;
 
-[![Pipeline][pipeline-badge]][pipeline-link] &nbsp;
+[![quality-gate][quality-gate-]][quality-gate-link] &nbsp;
 [![Governance][governance-badge]][governance-link] &nbsp;
 [![Documentation Deployment][docs-deploy-badge]][docs-deploy-link] &nbsp;
 
 [![MegaLinter][MegaLinter-badge]][MegaLinter-link]
 
-&nbsp; &nbsp; │ &nbsp; &nbsp;‰
+&nbsp; &nbsp; │ &nbsp; &nbsp;
 
 [![License: EUPL 1.2][eupl-badge]][eupl-link] &nbsp;
 [![License: CC BY 4.0][cc-badge]][cc-link]
@@ -35,7 +35,7 @@ ecosystem. It provides reusable workflows and serves as the authoritative
 
 ## 🚀 Key Features
 
-- **🚀 CI/CD:** Automated pipelines via **MegaLinter**, **CodeQL**, and **Biome**.
+- **🚀 CI/CD:** Automated quality-gate-s via **MegaLinter**, **CodeQL**, and **Biome**.
 - **⚖️ Governance:** PR analysis, semantic versioning, and automated issue labeling.
 - **🧼 Maintenance:** Centralized dependency orchestration and repo hygiene.
 - **📚 Documentation:** High-end **Astro/Starlight** setup with multi-language support.
@@ -99,10 +99,10 @@ This project follows a dual-licensing strategy:
 
 <!-- Workflows -->
 
-[pipeline-badge]: https://github.com/jmuelbert/jm-github-standards/actions/workflows/shared-megalinter.yml/badge.svg
-[pipeline-link]: https://github.com/jmuelbert/jm-github-standards/actions/workflows/shared-megalinter.yml
-[governance-badge]: https://github.com/jmuelbert/jm-github-standards/actions/workflows/shared-governance.yml/badge.svg
-[governance-link]: https://github.com/jmuelbert/jm-github-standards/actions/workflows/shared-governance.yml
+[quality-gate-]: https://github.com/jmuelbert/jm-github-standards/actions/workflows/quality-gate.yml/badge.svg
+[quality-gate-link]: https://github.com/jmuelbert/jm-github-standards/actions/workflows/quality-gate.yml
+[governance-badge]: https://github.com/jmuelbert/jm-github-standards/actions/workflows/governance.yml/badge.svg
+[governance-link]: https://github.com/jmuelbert/jm-github-standards/actions/workflows/governance.yml/badge.svg
 [docs-deploy-badge]: https://github.com/jmuelbert/jm-github-standards/actions/workflows/docs.yml/badge.svg
 [docs-deploy-link]: https://github.com/jmuelbert/jm-github-standards/actions/workflows/docs.yml
 [REUSE_badge]: https://api.reuse.software/badge/github.com/jmuelbert/jm-github-standards
