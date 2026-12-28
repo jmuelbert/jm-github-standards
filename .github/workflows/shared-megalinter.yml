@@ -49,7 +49,6 @@ jobs:
         # Use a fixed, stable version (v8 is current, or v7 if you prefer)
         uses: oxsecurity/megalinter/flavors/cupcake@f2fe8c1cba37091848df3e524066c8c23ef353ed # v10.2.0
         env:
-          MEGALINTER_CONFIG: https://raw.githubusercontent.com/jmuelbert/jm-github-standards/main/.github/config/.mega-linter.yml
           # --- Essential Configuration ---
           REPORTERS: >-
             GITHUB_SUMMARY,GITHUB_PR_ANNOTATIONS${{ inputs.upload_sarif == 'true' && ',SARIF' || '' }}
@@ -64,6 +63,6 @@ jobs:
           VALIDATE_ALL_CODEBASE: true
 
           # 3. Try to fix issues automatically
-          APPLY_FIXES: all
+          APPLY_FIXES: none
           APPLY_FIXES_EVENT: pull_request
           APPLY_FIXES_MODE: commit
