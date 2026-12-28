@@ -1,0 +1,2 @@
+EXTENDS:
+  - https://raw.githubusercontent.com/jmuelbert/jm-github-standards/main/.github/config/.mega-linter.yml
