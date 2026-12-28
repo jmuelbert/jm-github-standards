@@ -5,7 +5,6 @@
 extends: default
 ignore:
   - LICENSES/
-  - assets/translations/
   - node_modules/
   - pnpm-lock.yaml
   - .venv/

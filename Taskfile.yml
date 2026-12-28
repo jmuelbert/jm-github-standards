@@ -5,13 +5,14 @@
 version: "3"
 
 vars:
+  LOG: warn
   DOMAIN: jm-github-standards
   BASE_URL: https://jmuelbert.github.io/{{ .DOMAIN }}/
   SRC_DIR: scripts
 
 tasks:
   # ============================================================
-  # Internal helper
+  # 🪵 INTERNAL HELPERS
   # ============================================================
   _log:
     internal: true
@@ -42,7 +43,11 @@ tasks:
       - pnpm exec lefthook install
       - vale sync
       - task: _log
-        vars: { MSG: Setup complete., TYPE: success }
+        vars:
+          {
+            MSG: ✅ Setup complete. All dependencies installed and Git-Hooks active!,
+            TYPE: success,
+          }
 
   maintenance:update-all:
     desc: Update project dependencies and run lint checks
@@ -57,15 +62,31 @@ tasks:
   clean:
     desc: Clean generated documentation files
     cmds:
+      - task: _log
+        vars:
+          {
+            MSG: 🧹 Cleaning caches,
+            builds,
+            and translation files...,
+            TYPE: info,
+          }
       - pnpm run docs:clean
+      - task: _log
+        vars: { MSG: 🧹 Generated files and caches cleaned., TYPE: success }
 
   clean-all:
     desc: Clean generated files and project caches
     cmds:
+      - task: _log
+        vars:
+          {
+            MSG: "🧹 Cleaning caches, builds, and translation files...",
+            TYPE: info,
+          }
       - rm -rf .cache .tmp megalinter-reports
       - task: clean
       - task: _log
-        vars: { MSG: Generated files and caches cleaned., TYPE: success }
+        vars: { MSG: 🧹 Generated files and caches cleaned., TYPE: success }
 
   # ============================================================
   # Linting and formatting
@@ -98,7 +119,11 @@ tasks:
   lint:commit:
     desc: Validate the latest commit message
     cmds:
+      - task: _log
+        vars: { MSG: 🧪 Running commit linting..., TYPE: info }
       - pnpm exec commitlint --from HEAD~1 --to HEAD --verbose
+      - task: _log
+        vars: { MSG: ✅ commit linting complete., TYPE: success }
 
   lint:yaml:
     desc: Run the configured YAML lint check
@@ -109,6 +134,11 @@ tasks:
     desc: Lint TOML files
     cmds:
       - pnpm run lint:toml
+
+  lint-code:
+    desc: Lint code with Biome
+    cmds:
+      - pnpm run lint:biome
 
   format:
     desc: Format code and TOML files
@@ -125,31 +155,36 @@ tasks:
     cmds:
       - pnpm run format:biome
 
-  lint-code:
-    desc: Lint code with Biome
-    cmds:
-      - pnpm run lint:biome
-
   # ============================================================
   # Documentation
   # ============================================================
   docs:check:
     desc: Check documentation before building
     cmds:
+      - task: _log
+        vars: { MSG: 📚 Checking documentation integrity..., TYPE: info }
       - pnpm run docs:lint
       - vale docs
       - task: check:links
+      - task: _log
+        vars: { MSG: ✅ docs linting complete., TYPE: success }
 
   docs:build:
     desc: Check and build production documentation
     deps: [docs:check]
     cmds:
+      - task: _log
+        vars: { MSG: 📘 Building documentation..., TYPE: info }
       - pnpm run docs:build
 
   docs:dev:
     desc: Start the documentation development server
     cmds:
+      - task: _log
+        vars: { MSG: 🌐 Serving documentation..., TYPE: info }
       - pnpm run docs:dev
+      - task: _log
+        vars: { MSG: ✅ docs serving complete., TYPE: success }
 
   check:links:
     desc: Check links in the repository
