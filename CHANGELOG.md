@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 This format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project follows [Semantic Versioning](https://semver.org/).
+## [v3.1.0] - 2026-12-28
+
+### Bug Fixes
+
+- Shared-governance workflow (#62) ([`6b0126a`](https://github.com/jmuelbert/jm-github-standards/commit/6b0126a002cae0dd615f18c7d324dbe52378aa03))
+- Improve workflows (#75) ([`be020ef`](https://github.com/jmuelbert/jm-github-standards/commit/be020ef8978b3bfdcc619d5622145f9e1880e659))
+
+### Documentation
+
+- Missing base in astro config (#49) ([`1d58a34`](https://github.com/jmuelbert/jm-github-standards/commit/1d58a3457ff58c60a12460e63e7175dae1269bd3))
+
 ## [v3.0.0] - 2026-11-15
 
 ### Bug Fixes
