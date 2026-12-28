@@ -1,7 +1,7 @@
 # Contributing to jm-github-standards
 
-Thank you for your interest in jm-github-standards! This project aims to set the gold standard for GitHub automation
-and repository configurations.
+Thank you for your interest in jm-github-standards. This project aims to set the
+gold standard for GitHub automation and repository configurations.
 
 ---
 
@@ -9,10 +9,11 @@ and repository configurations.
 
 ### 2. Prerequisites
 
-- Ensure you have [pnpm](https://pnpm.io/) installed (we use `pnpm@10.33.2`).
-- Ensure you have [Task](https://taskfile.dev/) installed (we use `task@3.31.0`).
+- Ensure you have [pnpm](https://pnpm.io/) installed (we use `pnpm@12.31.0`).
+- Ensure you have [Task](https://taskfile.dev/) installed (we use `task@3.54.0`).
 - The `Taskfile.yml` is the "Single Source of Truth" for local commands.
-- Use **internal tasks** (prefixed with `_`) for logic that shouldn't be called directly by users.
+- Use **internal tasks** (prefixed with `_`) for logic that shouldn't be called
+  directly by users.
 - Keep tasks cross-platform compatible.
 
 ### 2. Fork & Clone
@@ -35,9 +36,11 @@ We use Astro with Starlight. To preview changes locally:
 
 ### Submitting Changes 📝
 
-1. **Branching:** Use descriptive branch names (for example, `feat/add-biome-workflow`, `fix/docs-typo`).
+1. **Branching:** Use descriptive branch names (for example,
+   `feat/add-biome-workflow`, `fix/docs-typo`).
 
-2. **Validation:** Run our local quality suite before pushing. This is critical to pass CI checks:
+2. **Validation:** Run our local quality suite before pushing. This is critical
+   to pass CI checks:
 
    ```bash
     task lint
@@ -47,7 +50,8 @@ We use Astro with Starlight. To preview changes locally:
 
 ## 📖 Technical Standards
 
-Since this project focuses on infrastructure-as-code and automation, please adhere to these rules:
+Since this project focuses on infrastructure-as-code and automation, please
+adhere to these rules:
 
 ### ⚙️ GitHub Workflows
 
@@ -66,7 +70,8 @@ Since this project focuses on infrastructure-as-code and automation, please adhe
 
 - **Built with Astro/Starlight.**
 - **Language:** English is the primary language.
-- **i18n:** New languages are added via subdirectories in `docs/src/content/docs/` (for example, `docs/de/`).
+- **i18n:** New languages are added via subdirectories in `docs/src/content/docs/`
+  (for example, `docs/de/`).
 
 ### 🏷 Versioning & Releases
 

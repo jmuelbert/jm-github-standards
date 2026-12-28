@@ -23,7 +23,7 @@ pre-commit:
       glob: "*.{js,jsx,ts,tsx,json,jsonc,yaml,yml,md,mdx}"
       run: pnpm dlx @biomejs/biome check --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
 
-    # 5. Configs (Since you use TOML for standards)
+    # 4. Configs (Since you use TOML for standards)
     lint-toml:
       glob: "*.toml"
       run: pnpm run lint:toml
@@ -31,7 +31,7 @@ pre-commit:
     # 5. Documentation
     lint-docs:
       glob: "*.{md,markdown,mdx,adoc,asciidoc}"
-      run: pnpm lint:markdown
+      run: pnpm dlx rumdl check {staged_files}
 
     # 6. Compliance with the REUSE guidelines
     # lint-licenses:

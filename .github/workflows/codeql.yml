@@ -12,7 +12,7 @@ on:
   pull_request:
     branches: [main, develop]
   schedule:
-    - cron: 23 3 * * 1 # wöchentlich, montags 03:23 UTC
+    - cron: 23 3 * * 1 # weekly on monday at 03:23 UTC
 
   workflow_dispatch:
 
@@ -30,16 +30,24 @@ jobs:
   analyze:
     name: Analyze (${{ matrix.language }})
     if: github.actor != 'dependabot[bot]'
-    runs-on: ubuntu-latest
+    runs-on: ${{ (matrix.language == 'swift' && 'macos-latest') || 'ubuntu-latest' }}
     timeout-minutes: 120
     permissions:
+      # required for all workflows
       security-events: write
+
+      # required to fetch internal or private CodeQL packs
+      packages: read
+
+      # only required for workflows in private repositories
       actions: read
       contents: read
     strategy:
       fail-fast: false
       matrix:
-        language: [javascript-typescript]
+        include:
+          - language: javascript-typescript
+            build-mode: none
 
     steps:
       - name: 🔒 Harden Runner
@@ -57,8 +65,8 @@ jobs:
         uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           languages: ${{ matrix.language }}
-          build-mode: none
-          queries: security-extended
+          build-mode: ${{ matrix.build-mode }}
+          queries: security-extended,security-and-quality
 
       - name: 🔍 Perform CodeQL Analysis
         uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
