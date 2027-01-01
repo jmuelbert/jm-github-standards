@@ -31,7 +31,7 @@ jobs:
           persist-credentials: false
 
       - name: ⚙️ Install latest toml-tombi
-        uses: tombi-toml/setup-tombi@9079b009e85fa0167f75ee1cdcae0bd5f581e506 # v1.12.1
+        uses: tombi-toml/setup-tombi@7354b83f5c3d7844eec6f38bfa48100a554fec52 # v1.12.6
 
       - name: Validate TOML files
         run: tombi lint
